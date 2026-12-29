@@ -51,7 +51,9 @@ class BrinqaConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
             None,
         )
 
@@ -186,10 +188,14 @@ class BrinqaConnector(BaseConnector):
         # The status and progress messages are more important.
 
         self.debug_print("Logging in")
-        self._make_rest_call(f"/api/auth/authMethod?email={self._username}", action_result, method="get")
+        self._make_rest_call(
+            f"/api/auth/authMethod?email={self._username}", action_result, method="get"
+        )
         # make rest call
         auth_post_body = {"username": self._username, "password": self._password}
-        ret_val, response = self._make_rest_call("/api/auth/login", action_result, json=auth_post_body, method="post")
+        ret_val, response = self._make_rest_call(
+            "/api/auth/login", action_result, json=auth_post_body, method="post"
+        )
         # Accurate User, Pass, and Path here
         if phantom.is_fail(ret_val):
             self.debug_print("Failed to Logon.")
@@ -229,7 +235,9 @@ class BrinqaConnector(BaseConnector):
                     None,
                 )
             else:
-                self.debug_print("Test Connectivity Failed: Data. Check to make sure the account has GraphQL Permissions.")
+                self.debug_print(
+                    "Test Connectivity Failed: Data. Check to make sure the account has GraphQL Permissions."
+                )
                 return RetVal(
                     action_result.set_status(
                         phantom.APP_ERROR,
@@ -242,13 +250,19 @@ class BrinqaConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
         data_model = str(param["data_model"])
         if not GRAPHQL_NAME_PATTERN.fullmatch(data_model):
-            return action_result.set_status(phantom.APP_ERROR, "Data model must be a valid GraphQL name")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Data model must be a valid GraphQL name"
+            )
 
         self.debug_print("Logging in")
-        self._make_rest_call(f"/api/auth/authMethod?email={self._username}", action_result, method="get")
+        self._make_rest_call(
+            f"/api/auth/authMethod?email={self._username}", action_result, method="get"
+        )
         # make an auth rest call to login to Brinqa
         auth_post_body = {"username": self._username, "password": self._password}
-        ret_val, response = self._make_rest_call("/api/auth/login", action_result, json=auth_post_body, method="post")
+        ret_val, response = self._make_rest_call(
+            "/api/auth/login", action_result, json=auth_post_body, method="post"
+        )
         if phantom.is_fail(ret_val):
             self.debug_print("Failed login.")
             return action_result.get_status()
@@ -262,8 +276,13 @@ class BrinqaConnector(BaseConnector):
         if "filter" in param and "return_values" in param:
             data_model_lower = data_model[0].lower() + data_model[1:]
             return_values = str(param["return_values"]).split()
-            if not return_values or not all(GRAPHQL_NAME_PATTERN.fullmatch(value) for value in return_values):
-                return action_result.set_status(phantom.APP_ERROR, "Return values must be a space-separated list of valid GraphQL names")
+            if not return_values or not all(
+                GRAPHQL_NAME_PATTERN.fullmatch(value) for value in return_values
+            ):
+                return action_result.set_status(
+                    phantom.APP_ERROR,
+                    "Return values must be a space-separated list of valid GraphQL names",
+                )
             return_string = "{" + " ".join(return_values) + "}"
             user_post_body = {
                 "query": f"query MyQuery($filter: String!){{ {data_model_lower}(filter: $filter) {return_string}}}",
@@ -300,14 +319,18 @@ class BrinqaConnector(BaseConnector):
                 None,
             )
         else:
-            if response.get("data", {}).get(f"{param['data_model']}") or response.get("data", False).get("__type"):
+            if response.get("data", {}).get(f"{param['data_model']}") or response.get(
+                "data", False
+            ).get("__type"):
                 if response.get("data", {}).get(f"{param['data_model']}"):
                     self.debug_print(response.get("data", {}).get(f"{param['data_model']}"))
                     action_result.add_data(response.get("data", {}).get(f"{param['data_model']}"))
                 else:
                     self.debug_print(response.get("data", {}).get("__type"))
                 return RetVal(
-                    action_result.set_status(phantom.APP_SUCCESS, status_message="Graph query successful."),
+                    action_result.set_status(
+                        phantom.APP_SUCCESS, status_message="Graph query successful."
+                    ),
                     None,
                 )
             else:
