@@ -1,7 +1,7 @@
 # Brinqa
 
 Publisher: Asurion <br>
-Connector Version: 2.0.0 <br>
+Connector Version: 2.1.0 <br>
 Product Vendor: Brinqa <br>
 Product Name: Brinqa GraphQL API <br>
 Minimum Product Version: 7.0.0
