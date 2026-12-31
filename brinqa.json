@@ -7,7 +7,7 @@
     "logo": "logo_brinqa.svg",
     "logo_dark": "logo_brinqa_dark.svg",
     "product_name": "Brinqa GraphQL API",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "Asurion",
     "contributors": [
@@ -20,7 +20,7 @@
     "utctime_updated": "2026-07-31T17:03:33.998125Z",
     "package_name": "phantom_brinqa",
     "main_module": "brinqa_connector.py",
-    "min_phantom_version": "6.0.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "fips_compliant": false,
     "configuration": {

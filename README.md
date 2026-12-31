@@ -4,7 +4,7 @@ Publisher: Asurion <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: Brinqa <br>
 Product Name: Brinqa GraphQL API <br>
-Minimum Product Version: 6.0.0
+Minimum Product Version: 7.0.0
 
 The query in this app is a query against the Brinqa GraphQL console. There are two direct usages, the first is to put in a singular model name (ie: Asset) to return the attributes that exist under that model. Otherwise, a pluralized version of the model is used (ie: assets, note case sensitivity) in conjunction with a filter string (ie: name = assetName) and a list of return values, space delineated (ie: ip id name risk) to return information, in the case of the example, on an asset with a specific name
 
