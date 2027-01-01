@@ -1,4 +1,4 @@
-# File: brinqa_consts.py
+# This source file is brinqa_consts.py.
 #
 # Copyright (c) Asurion, 2023-2026
 #

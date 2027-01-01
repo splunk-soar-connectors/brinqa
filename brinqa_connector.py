@@ -1,4 +1,4 @@
-# File: brinqa_connector.py
+# This source file is brinqa_connector.py.
 #
 # Copyright (c) Asurion, 2023-2026
 #
@@ -162,7 +162,6 @@ class BrinqaConnector(BaseConnector):
         try:
             r = request_func(
                 url,
-                # auth=(username, password),  # basic authentication
                 verify=config.get("verify_server_cert", True),
                 **kwargs,
             )
